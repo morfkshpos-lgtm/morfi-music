@@ -3,14 +3,24 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090b12">
 <title>Morfi Music</title>
 <style>
-:root{--bg:#090b12;--panel:#151925;--panel2:#202638;--text:#fff;--muted:#a3acc0;--accent:#a78bfa}
+:root{
+ --bg:#090b12;--panel:#151925;--panel2:#222a3c;
+ --text:#fff;--muted:#a3acc0;--accent:#a78bfa;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding-bottom:155px}
-header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ padding-bottom:170px;
+}
+header{
+ padding:20px 18px 12px;display:flex;
+ justify-content:space-between;align-items:center;
+}
 .logo{font-size:25px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--accent)}
 .page{display:none;padding:12px 18px 25px;max-width:850px;margin:auto}
@@ -19,168 +29,314 @@ h2{font-size:25px;margin:12px 0}
 h3{margin:8px 0}
 .muted{color:var(--muted);font-size:14px;line-height:1.5}
 .card{background:var(--panel);border-radius:18px;padding:17px;margin:12px 0}
-input{width:100%;padding:14px;border:1px solid #343b50;border-radius:13px;background:var(--panel2);color:white;font-size:16px;margin:8px 0}
-button,.linkbtn{border:0;border-radius:13px;padding:12px 15px;background:var(--panel2);color:white;font-size:14px;font-weight:700;cursor:pointer}
-.primary{background:var(--accent);color:#171124}
+input{
+ width:100%;padding:14px;border:1px solid #343b50;
+ border-radius:13px;background:var(--panel2);color:white;
+ font-size:16px;margin:8px 0;
+}
+button{
+ border:0;border-radius:13px;padding:12px 15px;
+ background:var(--panel2);color:white;font-size:14px;
+ font-weight:700;cursor:pointer;
+}
 button:active{opacity:.7}
+.primary{background:var(--accent);color:#171124}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.song{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #303648}
-.cover{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#4c3b75,#222b48);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.song{
+ display:flex;align-items:center;gap:10px;
+ padding:13px 0;border-bottom:1px solid #303648;
+}
+.cover{
+ width:48px;height:48px;border-radius:12px;
+ background:linear-gradient(135deg,#4c3b75,#222b48);
+ display:grid;place-items:center;font-size:22px;flex-shrink:0;
+}
 .songinfo{flex:1;min-width:0}
-.songinfo strong,.songinfo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songinfo strong,.songinfo small{
+ display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 .songinfo small{color:var(--muted);margin-top:5px}
 .song button{padding:9px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111521;border-top:1px solid #303648;display:flex;overflow-x:auto;gap:3px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:transparent;min-width:65px;flex:1;padding:8px 5px;font-size:11px;color:var(--muted);white-space:nowrap}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#111521;border-top:1px solid #303648;
+ display:flex;overflow-x:auto;gap:3px;
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+ z-index:5;
+}
+nav button{
+ background:transparent;min-width:65px;flex:1;
+ padding:8px 5px;font-size:11px;color:var(--muted);
+ white-space:nowrap;
+}
 nav button span{display:block;font-size:20px;margin-bottom:4px}
 nav button.active{color:var(--accent);background:#25223a}
-.player{position:fixed;bottom:69px;left:8px;right:8px;background:#242a3b;border:1px solid #424960;border-radius:16px;padding:10px 13px;z-index:4}
+.player{
+ position:fixed;bottom:69px;left:8px;right:8px;
+ background:#242a3b;border:1px solid #424960;
+ border-radius:16px;padding:10px 13px;z-index:4;
+}
 .playerline{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .playername{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 audio{width:100%;height:34px;margin-top:6px}
-.service{min-height:145px}
 .serviceicon{font-size:38px}
 .empty{padding:25px;text-align:center;color:var(--muted)}
+.service-frame{
+ width:100%;height:65vh;min-height:420px;
+ border:0;border-radius:15px;background:#111;
+}
+iframe{width:100%;height:100%;border:0;border-radius:15px}
+.framebox{display:none;margin-top:12px}
+.framebox.visible{display:block}
+.small{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">MORFI <span>MUSIC</span></div>
-<div>🎧</div>
+ <div class="logo">MORFI <span>MUSIC</span></div>
+ <div>🎧</div>
 </header>
 
 <section id="home" class="page active">
-<h2>Твоя музыка. Твой мир.</h2>
-<p class="muted">Добро пожаловать в Morfi Music.</p>
-<div class="card">
-<h3>🎵 Слушай свою музыку</h3>
-<p class="muted">Загружай MP3, создавай плейлисты и сохраняй любимые треки.</p>
-<button class="primary" onclick="showPage('music')">Моя музыка</button>
-</div>
-<div class="card">
-<h3>🔎 Найди свою песню</h3>
-<input id="homeSearch" placeholder="Название песни или исполнитель">
-<button class="primary" onclick="searchFromHome()">Искать</button>
-</div>
-<div class="card">
-<h3>🌐 Музыкальные площадки</h3>
-<p class="muted">Яндекс Музыка и VK Музыка в одном разделе.</p>
-<button class="primary" onclick="showPage('platforms')">Открыть площадки</button>
-</div>
+ <h2>Твоя музыка. Твой мир.</h2>
+ <p class="muted">Добро пожаловать в Morfi Music.</p>
+
+ <div class="card">
+  <h3>🎵 Твоя музыкальная библиотека</h3>
+  <p class="muted">Загружай собственные песни и слушай их даже без интернета.</p>
+  <button class="primary" onclick="showPage('music')">Моя музыка</button>
+ </div>
+
+ <div class="card">
+  <h3>🔎 Найди песню</h3>
+  <input id="homeSearch" placeholder="Название песни или исполнитель">
+  <button class="primary" onclick="searchFromHome()">Искать</button>
+ </div>
+
+ <div class="card">
+  <h3>🌐 Музыкальные площадки</h3>
+  <p class="muted">Яндекс Музыка и VK Музыка в одном разделе.</p>
+  <button class="primary" onclick="showPage('platforms')">Открыть площадки</button>
+ </div>
 </section>
 
 <section id="search" class="page">
-<h2>Поиск</h2>
-<input id="query" placeholder="Название песни или исполнитель" onkeydown="if(event.key==='Enter')searchMusic()">
-<button class="primary" onclick="searchMusic()">Найти музыку</button>
-<div id="results"></div>
-<p class="muted">Поиск использует каталог iTunes. Доступные там превью могут быть короткими, это не полные треки.</p>
+ <h2>Поиск</h2>
+ <input id="query" placeholder="Название песни или исполнитель"
+  onkeydown="if(event.key==='Enter')searchMusic()">
+ <button class="primary" onclick="searchMusic()">Найти музыку</button>
+ <div id="results"></div>
+ <p class="muted">Каталог поиска предоставляет только доступные превью, а не полные коммерческие треки.</p>
 </section>
 
 <section id="music" class="page">
-<h2>Моя музыка</h2>
-<div class="card">
-<p class="muted">Добавляй свои MP3-файлы. Они будут доступны в этом браузере на этом устройстве.</p>
-<input id="mp3files" type="file" accept="audio/*,.mp3" multiple>
-<button class="primary" onclick="uploadFiles()">Добавить файлы</button>
-</div>
-<div id="mySongs"></div>
+ <h2>Моя музыка</h2>
+ <div class="card">
+  <p class="muted">Выбери MP3 или другой аудиофайл. Он сохранится в библиотеке этого устройства.</p>
+  <input id="mp3files" type="file" accept="audio/*,.mp3" multiple>
+  <button class="primary" onclick="uploadFiles()">＋ Добавить музыку</button>
+  <p id="storageStatus" class="small"></p>
+ </div>
+ <div id="mySongs"></div>
 </section>
 
 <section id="playlists" class="page">
-<h2>Плейлисты</h2>
-<div class="card">
-<input id="playlistName" placeholder="Название нового плейлиста">
-<button class="primary" onclick="createPlaylist()">＋ Создать плейлист</button>
-</div>
-<div id="playlistList"></div>
+ <h2>Плейлисты</h2>
+ <div class="card">
+  <input id="playlistName" placeholder="Название плейлиста">
+  <button class="primary" onclick="createPlaylist()">＋ Создать плейлист</button>
+ </div>
+ <div id="playlistList"></div>
 </section>
 
 <section id="playlistDetail" class="page">
-<button onclick="showPage('playlists')">← Назад</button>
-<h2 id="detailTitle">Плейлист</h2>
-<div id="detailSongs"></div>
+ <button onclick="showPage('playlists')">← Назад</button>
+ <h2 id="detailTitle">Плейлист</h2>
+ <div id="detailSongs"></div>
 </section>
 
 <section id="favorites" class="page">
-<h2>❤️ Избранное</h2>
-<div id="favoriteSongs"></div>
+ <h2>❤️ Избранное</h2>
+ <div id="favoriteSongs"></div>
 </section>
 
 <section id="platforms" class="page">
-<h2>🌐 Музыкальные площадки</h2>
-<p class="muted">Выбирай любимый сервис и входи в свой аккаунт с подпиской.</p>
+ <h2>🌐 Музыкальные площадки</h2>
+ <p class="muted">Выбери сервис. Мы попробуем показать его прямо внутри Morfi Music.</p>
 
-<div class="card service">
-<div class="serviceicon">🟡</div>
-<h3>Яндекс Музыка</h3>
-<p class="muted">Твой аккаунт, твоя подписка и твоя музыка.</p>
-<button class="primary" onclick="openService('https://music.yandex.ru/')">
-Открыть Яндекс Музыку
-</button>
-</div>
+ <div class="card">
+  <div class="serviceicon">🟡</div>
+  <h3>Яндекс Музыка</h3>
+  <p class="muted">Войди в свой аккаунт с подпиской.</p>
+  <button class="primary" onclick="showPlatform('yandex')">Открыть внутри Morfi</button>
+  <button onclick="externalPlatform('https://music.yandex.ru/')">Открыть отдельно</button>
+ </div>
 
-<div class="card service">
-<div class="serviceicon">🔵</div>
-<h3>VK Музыка</h3>
-<p class="muted">Войди в свой аккаунт VK и слушай музыку по подписке.</p>
-<button class="primary" onclick="openService('https://vk.com/music')">
-Открыть VK Музыку
-</button>
-</div>
+ <div class="card">
+  <div class="serviceicon">🔵</div>
+  <h3>VK Музыка</h3>
+  <p class="muted">Войди в свой аккаунт VK с подпиской.</p>
+  <button class="primary" onclick="showPlatform('vk')">Открыть внутри Morfi</button>
+  <button onclick="externalPlatform('https://vk.com/music')">Открыть отдельно</button>
+ </div>
 
-<p class="muted">Сервисы открываются официально. Их вход и воспроизведение контролируются самими Яндексом и VK. После открытия можно вернуться в Morfi Music.</p>
+ <div id="platformFrame" class="framebox">
+  <div class="actions">
+   <button onclick="closePlatform()">← Назад к площадкам</button>
+   <button onclick="externalCurrentPlatform()">Открыть отдельно</button>
+  </div>
+  <div class="service-frame">
+   <iframe id="serviceIframe" title="Музыкальный сервис"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="autoplay; encrypted-media; fullscreen"
+    sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads">
+   </iframe>
+  </div>
+ </div>
+
+ <p class="muted">
+  Встроенное отображение зависит от разрешений VK и Яндекса.
+  Если сервис запрещает открытие внутри чужого сайта, окно может быть пустым.
+  Это нельзя исправить одним HTML-кодом.
+ </p>
 </section>
 
 <section id="profile" class="page">
-<h2>Профиль</h2>
-<div class="card">
-<h3>👤 Мой профиль</h3>
-<input id="username" placeholder="Твоё имя">
-<button class="primary" onclick="saveProfile()">Сохранить имя</button>
-<p id="profileMessage" class="muted"></p>
-</div>
-<p class="muted">Это локальный профиль на данном устройстве. Для настоящих отдельных аккаунтов с подтверждением email понадобится подключить сервер авторизации.</p>
+ <h2>Профиль</h2>
+ <div class="card">
+  <h3>👤 Мой профиль</h3>
+  <input id="username" placeholder="Твоё имя">
+  <button class="primary" onclick="saveProfile()">Сохранить имя</button>
+  <p id="profileMessage" class="muted"></p>
+ </div>
+ <p class="muted">
+  Это локальный профиль на данном устройстве.
+  Для отдельных аккаунтов с подтверждением email нужен сервер авторизации.
+ </p>
 </section>
 
 <div class="player">
-<div class="playerline">
-<div class="playername" id="nowPlaying">Ничего не играет</div>
-<button onclick="stopSong()">✕</button>
-</div>
-<audio id="audio" controls playsinline></audio>
+ <div class="playerline">
+  <div class="playername" id="nowPlaying">Ничего не играет</div>
+  <button onclick="stopSong()">✕</button>
+ </div>
+ <audio id="audio" controls playsinline></audio>
 </div>
 
-<nav id="nav">
-<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Главная</button>
-<button data-page="search" onclick="showPage('search')"><span>🔎</span>Поиск</button>
-<button data-page="music" onclick="showPage('music')"><span>🎵</span>Музыка</button>
-<button data-page="playlists" onclick="showPage('playlists')"><span>📂</span>Плейлисты</button>
-<button data-page="favorites" onclick="showPage('favorites')"><span>❤️</span>Избранное</button>
-<button data-page="platforms" onclick="showPage('platforms')"><span>🌐</span>Площадки</button>
-<button data-page="profile" onclick="showPage('profile')"><span>👤</span>Профиль</button>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Главная</button>
+ <button data-page="search" onclick="showPage('search')"><span>🔎</span>Поиск</button>
+ <button data-page="music" onclick="showPage('music')"><span>🎵</span>Музыка</button>
+ <button data-page="playlists" onclick="showPage('playlists')"><span>📂</span>Плейлисты</button>
+ <button data-page="favorites" onclick="showPage('favorites')"><span>❤️</span>Избранное</button>
+ <button data-page="platforms" onclick="showPage('platforms')"><span>🌐</span>Площадки</button>
+ <button data-page="profile" onclick="showPage('profile')"><span>👤</span>Профиль</button>
 </nav>
 
 <script>
 const $=id=>document.getElementById(id);
 
-let songs=JSON.parse(localStorage.getItem('morfiSongs')||'[]');
+let songs=[];
 let favorites=JSON.parse(localStorage.getItem('morfiFavorites')||'[]');
 let playlists=JSON.parse(localStorage.getItem('morfiPlaylists')||'[]');
 let currentPlaylist=-1;
-let objectUrls=[];
+let db=null;
+let currentPlatform='';
 
-function save(){
- localStorage.setItem('morfiSongs',JSON.stringify(songs));
+function saveLists(){
  localStorage.setItem('morfiFavorites',JSON.stringify(favorites));
  localStorage.setItem('morfiPlaylists',JSON.stringify(playlists));
+}
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('MorfiMusicLibrary',1);
+
+  request.onupgradeneeded=()=>{
+   const database=request.result;
+   if(!database.objectStoreNames.contains('tracks')){
+    database.createObjectStore('tracks',{keyPath:'id'});
+   }
+  };
+
+  request.onsuccess=()=>{db=request.result;resolve(db)};
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function dbRequest(mode,action){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('tracks',mode);
+  const store=tx.objectStore('tracks');
+  const req=action(store);
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+
+async function saveTrack(file){
+ const id='local_'+Date.now()+'_'+Math.random().toString(16).slice(2);
+ const track={
+  id,title:file.name.replace(/\.[^.]+$/,''),
+  artist:'Моя музыка',blob:file,type:'local',
+  size:file.size
+ };
+ await dbRequest('readwrite',store=>store.put(track));
+}
+
+async function getTracks(){
+ return await dbRequest('readonly',store=>store.getAll());
+}
+
+async function deleteTrack(id){
+ await dbRequest('readwrite',store=>store.delete(id));
+}
+
+async function uploadFiles(){
+ const files=[...$('mp3files').files];
+ if(!files.length){alert('Сначала выбери аудиофайлы.');return}
+ try{
+  for(const file of files)await saveTrack(file);
+  $('mp3files').value='';
+  await renderSongs();
+  alert('Музыка сохранена на устройстве!');
+ }catch(e){
+  alert('Не удалось сохранить файлы. Возможно, не хватает места.');
+ }
+}
+
+async function renderSongs(){
+ $('mySongs').innerHTML='';
+ songs=await getTracks();
+ $('storageStatus').textContent='Сохранено песен: '+songs.length;
+
+ if(!songs.length){
+  $('mySongs').innerHTML='<div class="empty">Пока нет загруженных песен</div>';
+  return;
+ }
+
+ songs.forEach(s=>{
+  const row=songRow(s);
+  const del=document.createElement('button');
+  del.textContent='🗑';
+  del.onclick=async()=>{
+   await deleteTrack(s.id);
+   await renderSongs();
+  };
+  row.append(del);
+  $('mySongs').append(row);
+ });
 }
 
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
+
  if(id==='music')renderSongs();
  if(id==='favorites')renderFavorites();
  if(id==='playlists')renderPlaylists();
@@ -196,63 +352,91 @@ function searchFromHome(){
 async function searchMusic(){
  const q=$('query').value.trim();
  if(!q)return;
+
  $('results').innerHTML='<p class="muted">Ищем...</p>';
+
  try{
- const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=30');
- const d=await r.json();
- $('results').innerHTML='';
- d.results.forEach(t=>{
- const s={
- id:'it'+t.trackId,
- title:t.trackName,
- artist:t.artistName,
- url:t.previewUrl,
- art:t.artworkUrl100,
- type:'preview'
- };
- $('results').append(songRow(s,true));
- });
- if(!d.results.length)$('results').innerHTML='<p class="empty">Ничего не найдено</p>';
+  const response=await fetch(
+   'https://itunes.apple.com/search?term='+
+   encodeURIComponent(q)+'&entity=song&limit=30'
+  );
+  const data=await response.json();
+
+  $('results').innerHTML='';
+
+  data.results.forEach(t=>{
+   const s={
+    id:'it'+t.trackId,
+    title:t.trackName,
+    artist:t.artistName,
+    url:t.previewUrl,
+    type:'preview'
+   };
+   $('results').append(songRow(s,true));
+  });
+
+  if(!data.results.length){
+   $('results').innerHTML='<p class="empty">Ничего не найдено</p>';
+  }
  }catch(e){
- $('results').innerHTML='<p class="empty">Не удалось выполнить поиск. Попробуй ещё раз.</p>';
+  $('results').innerHTML='<p class="empty">Не удалось выполнить поиск.</p>';
  }
 }
 
 function songRow(s,allowSave=false){
  const el=document.createElement('div');
  el.className='song';
+
  const cover=document.createElement('div');
  cover.className='cover';
  cover.textContent='🎵';
+
  const info=document.createElement('div');
  info.className='songinfo';
+
  const name=document.createElement('strong');
  name.textContent=s.title;
+
  const artist=document.createElement('small');
  artist.textContent=s.artist+(s.type==='preview'?' · превью':'');
+
  info.append(name,artist);
+
  const play=document.createElement('button');
  play.textContent='▶';
  play.onclick=()=>playSong(s);
  el.append(cover,info,play);
+
  if(allowSave){
- const fav=document.createElement('button');
- fav.textContent='♡';
- fav.onclick=()=>toggleFavorite(s);
- el.append(fav);
- const add=document.createElement('button');
- add.textContent='＋';
- add.onclick=()=>addSearchToPlaylist(s);
- el.append(add);
+  const fav=document.createElement('button');
+  fav.textContent='♡';
+  fav.onclick=()=>toggleFavorite(s);
+  el.append(fav);
+
+  const add=document.createElement('button');
+  add.textContent='＋';
+  add.onclick=()=>addSearchToPlaylist(s);
+  el.append(add);
  }
  return el;
 }
 
-function playSong(s){
- if(!s.url){alert('Файл недоступен.');return}
- $('audio').src=s.url;
+async function playSong(s){
+ let url=s.url;
+
+ if(s.type==='local'){
+  const track=await dbRequest('readonly',store=>store.get(s.id));
+  if(!track||!track.blob){alert('Файл не найден.');return}
+  url=URL.createObjectURL(track.blob);
+ }
+
+ if(!url){alert('Для этой песни нет доступного аудио.');return}
+
+ const audio=$('audio');
+ audio.pause();
+ audio.src=url;
  $('nowPlaying').textContent=s.title+' — '+s.artist;
- $('audio').play().catch(()=>{});
+ audio.play().catch(()=>{});
 }
 
 function stopSong(){
@@ -261,164 +445,146 @@ function stopSong(){
  $('nowPlaying').textContent='Ничего не играет';
 }
 
-function uploadFiles(){
- const files=[...$('mp3files').files];
- files.forEach(f=>{
- const url=URL.createObjectURL(f);
- objectUrls.push(url);
- songs.push({
- id:'local'+Date.now()+Math.random(),
- title:f.name.replace(/\.[^.]+$/,''),
- artist:'Моя музыка',
- url,
- type:'local'
- });
- });
- save();
- renderSongs();
- $('mp3files').value='';
-}
-
-function renderSongs(){
- $('mySongs').innerHTML='';
- if(!songs.length){
- $('mySongs').innerHTML='<div class="empty">Пока нет загруженных песен</div>';
- return;
- }
- songs.forEach((s,i)=>{
- const row=songRow(s);
- const del=document.createElement('button');
- del.textContent='🗑';
- del.onclick=()=>{
- songs.splice(i,1);
- save();
- renderSongs();
- };
- row.append(del);
- $('mySongs').append(row);
- });
-}
-
 function toggleFavorite(s){
  const i=favorites.findIndex(x=>x.id===s.id);
  if(i>=0)favorites.splice(i,1);
  else favorites.push(s);
- save();
+ saveLists();
  renderFavorites();
 }
 
 function renderFavorites(){
  $('favoriteSongs').innerHTML='';
+
  if(!favorites.length){
- $('favoriteSongs').innerHTML='<div class="empty">Добавь любимые песни из поиска</div>';
- return;
+  $('favoriteSongs').innerHTML='<div class="empty">Добавь любимые песни из поиска</div>';
+  return;
  }
+
  favorites.forEach((s,i)=>{
- const row=songRow(s);
- const del=document.createElement('button');
- del.textContent='♥';
- del.onclick=()=>{
- favorites.splice(i,1);
- save();
- renderFavorites();
- };
- row.append(del);
- $('favoriteSongs').append(row);
+  const row=songRow(s);
+  const del=document.createElement('button');
+  del.textContent='♥';
+  del.onclick=()=>{
+   favorites.splice(i,1);
+   saveLists();
+   renderFavorites();
+  };
+  row.append(del);
+  $('favoriteSongs').append(row);
  });
 }
 
 function createPlaylist(){
  const name=$('playlistName').value.trim();
  if(!name)return;
+
  playlists.push({name,songs:[]});
  $('playlistName').value='';
- save();
+ saveLists();
  renderPlaylists();
 }
 
 function renderPlaylists(){
  $('playlistList').innerHTML='';
+
  if(!playlists.length){
- $('playlistList').innerHTML='<div class="empty">Создай свой первый плейлист</div>';
- return;
+  $('playlistList').innerHTML='<div class="empty">Создай свой первый плейлист</div>';
+  return;
  }
+
  playlists.forEach((p,i)=>{
- const c=document.createElement('div');
- c.className='card';
- const h=document.createElement('h3');
- h.textContent='📂 '+p.name;
- const info=document.createElement('p');
- info.className='muted';
- info.textContent=p.songs.length+' песен';
- const open=document.createElement('button');
- open.textContent='Открыть';
- open.onclick=()=>{
- currentPlaylist=i;
- showPage('playlistDetail');
- };
- const rename=document.createElement('button');
- rename.textContent='Переименовать';
- rename.onclick=()=>{
- const n=prompt('Новое название',p.name);
- if(n&&n.trim()){
- p.name=n.trim();
- save();
- renderPlaylists();
- }
- };
- const del=document.createElement('button');
- del.textContent='Удалить';
- del.onclick=()=>{
- if(confirm('Удалить плейлист?')){
- playlists.splice(i,1);
- save();
- renderPlaylists();
- }
- };
- c.append(h,info,open,rename,del);
- $('playlistList').append(c);
+  const card=document.createElement('div');
+  card.className='card';
+
+  const h=document.createElement('h3');
+  h.textContent='📂 '+p.name;
+
+  const info=document.createElement('p');
+  info.className='muted';
+  info.textContent=p.songs.length+' песен';
+
+  const open=document.createElement('button');
+  open.textContent='Открыть';
+  open.onclick=()=>{
+   currentPlaylist=i;
+   showPage('playlistDetail');
+  };
+
+  const rename=document.createElement('button');
+  rename.textContent='Переименовать';
+  rename.onclick=()=>{
+   const n=prompt('Новое название',p.name);
+   if(n&&n.trim()){
+    p.name=n.trim();
+    saveLists();
+    renderPlaylists();
+   }
+  };
+
+  const del=document.createElement('button');
+  del.textContent='Удалить';
+  del.onclick=()=>{
+   if(confirm('Удалить плейлист?')){
+    playlists.splice(i,1);
+    saveLists();
+    renderPlaylists();
+   }
+  };
+
+  card.append(h,info,open,rename,del);
+  $('playlistList').append(card);
  });
 }
 
 function addSearchToPlaylist(s){
  if(!playlists.length){
- alert('Сначала создай плейлист.');
- return;
+  alert('Сначала создай плейлист.');
+  return;
  }
- const choice=prompt('Введи номер плейлиста:\n'+playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n'));
+
+ const choice=prompt(
+  'Введи номер плейлиста:\n'+
+  playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n')
+ );
+
  const i=Number(choice)-1;
  if(i>=0&&i<playlists.length){
- playlists[i].songs.push(s);
- save();
- alert('Добавлено!');
+  playlists[i].songs.push(s);
+  saveLists();
+  alert('Добавлено!');
  }
 }
 
 function renderPlaylistDetail(){
  if(currentPlaylist<0||!playlists[currentPlaylist])return;
+
  const p=playlists[currentPlaylist];
  $('detailTitle').textContent=p.name;
  $('detailSongs').innerHTML='';
+
  if(!p.songs.length){
- $('detailSongs').innerHTML='<div class="empty">В плейлисте пока нет песен</div>';
- return;
+  $('detailSongs').innerHTML='<div class="empty">В плейлисте пока нет песен</div>';
+  return;
  }
+
  const all=document.createElement('button');
  all.className='primary';
  all.textContent='▶ Играть песни по очереди';
  all.onclick=()=>playPlaylist(0);
  $('detailSongs').append(all);
+
  p.songs.forEach((s,i)=>{
- const row=songRow(s);
- const del=document.createElement('button');
- del.textContent='🗑';
- del.onclick=()=>{
- p.songs.splice(i,1);
- save();
- renderPlaylistDetail();
- };
- row.append(del);
- $('detailSongs').append(row);
+  const row=songRow(s);
+  const del=document.createElement('button');
+  del.textContent='🗑';
+  del.onclick=()=>{
+   p.songs.splice(i,1);
+   saveLists();
+   renderPlaylistDetail();
+  };
+  row.append(del);
+  $('detailSongs').append(row);
  });
 }
 
@@ -432,15 +598,45 @@ function playPlaylist(i){
 function saveProfile(){
  const name=$('username').value.trim();
  localStorage.setItem('morfiName',name);
- $('profileMessage').textContent=name?'Имя сохранено: '+name:'Имя очищено';
+ $('profileMessage').textContent=name?
+  'Имя сохранено: '+name:'Имя очищено';
 }
 
-function openService(url){
+function externalPlatform(url){
  window.open(url,'_blank','noopener');
 }
 
-$('username').value=localStorage.getItem('morfiName')||'';
-renderSongs();
+function showPlatform(which){
+ currentPlatform=which;
+ const url=which==='yandex'?
+  'https://music.yandex.ru/':'https://vk.com/music';
+
+ $('platformFrame').classList.add('visible');
+ $('serviceIframe').src=url;
+}
+
+function closePlatform(){
+ $('serviceIframe').src='about:blank';
+ $('platformFrame').classList.remove('visible');
+}
+
+function externalCurrentPlatform(){
+ const url=currentPlatform==='yandex'?
+  'https://music.yandex.ru/':'https://vk.com/music';
+ externalPlatform(url);
+}
+
+async function init(){
+ try{
+  await openDB();
+  await renderSongs();
+ }catch(e){
+  $('storageStatus').textContent='Хранилище недоступно в этом браузере.';
+ }
+ $('username').value=localStorage.getItem('morfiName')||'';
+}
+
+init();
 </script>
 </body>
 </html>
