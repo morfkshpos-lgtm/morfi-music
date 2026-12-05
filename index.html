@@ -4,33 +4,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b09">
 <title>Morfi Music</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b09;color:white;font-family:Arial,sans-serif;padding:25px 20px}
-header{color:#27e887;font-size:27px;font-weight:bold}
-h2{margin-top:35px}
-input{width:100%;padding:16px;border-radius:14px;background:#191e1a;color:white;border:1px solid #333;margin-top:25px;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#171d19;padding:15px;border-radius:16px}
-.cover{height:120px;background:linear-gradient(135deg,#237d50,#101010);border-radius:12px;display:grid;place-items:center;font-size:40px}
-.player{position:fixed;bottom:0;left:0;right:0;background:#202820;padding:20px;display:flex;justify-content:space-between;align-items:center}
-button{background:#27e887;border:0;border-radius:50%;padding:15px;font-size:18px}
+body{margin:0;background:#080b09;color:white;font-family:Arial,sans-serif;padding:22px 17px 155px}
+header{font-size:26px;font-weight:bold;color:#27e887;margin-bottom:25px}
+h2{margin:22px 0 12px}
+.muted{color:#929a94;font-size:14px}
+input{width:100%;padding:16px;border-radius:14px;background:#191e1a;color:white;border:1px solid #333;font-size:16px}
+button{cursor:pointer}
+.green{background:#27e887;color:#06140b;border:0;border-radius:12px;padding:14px;font-weight:bold}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0}
+.searchrow button{width:58px;font-size:20px}
+.page{display:none}
+.page.active{display:block}
+.track{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #252b26}
+.cover{width:57px;height:57px;border-radius:9px;object-fit:cover;background:#263329;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info small{display:block;color:#929a94;margin-top:5px}
+.heart,.play{border:0;background:transparent;color:#27e887;font-size:24px;padding:8px}
+.empty{text-align:center;color:#929a94;padding:35px 10px;line-height:1.6}
+.card{background:#171d19;border-radius:15px;padding:17px;margin:12px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151b17;border-top:1px solid #303830;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#929a94;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;border:0}
+nav button span{font-size:23px}
+nav button.active{color:#27e887}
+.player{position:fixed;bottom:67px;left:9px;right:9px;background:#263329;border-radius:13px;padding:10px 13px;display:flex;align-items:center;gap:10px}
+.player img{width:43px;height:43px;border-radius:7px;object-fit:cover}
+.player-info{flex:1;min-width:0}
+.player-info b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.player-info small{color:#aaa;font-size:11px}
+.player button{background:transparent;color:#27e887;border:0;font-size:24px}
 </style>
 </head>
 <body>
+
 <header>♫ MORFI MUSIC</header>
-<input placeholder="⌕ Поиск музыки">
-<h2>Твоя музыка</h2>
-<div class="grid">
-<div class="card"><div class="cover">🎧</div><p>Моя музыка</p></div>
-<div class="card"><div class="cover">🌙</div><p>Для тебя</p></div>
-<div class="card"><div class="cover">🔥</div><p>Популярное</p></div>
-<div class="card"><div class="cover">🖤</div><p>Избранное</p></div>
+
+<section id="home" class="page active">
+<h2>Привет! 👋</h2>
+<p class="muted">Твоя музыка — твои правила</p>
+<div class="card" onclick="showPage('search')" style="cursor:pointer">
+<h2>🔎 Найди свою музыку</h2>
+<p class="muted">Ищи песни и исполнителей</p>
 </div>
+<div class="card" onclick="showPage('favorites')" style="cursor:pointer">
+<h2>❤️ Избранное</h2>
+<p class="muted">Твои любимые композиции</p>
+</div>
+</section>
+
+<section id="search" class="page">
+<h2>Поиск музыки</h2>
+<p class="muted">Введи название песни или имя исполнителя</p>
+<form class="searchrow" onsubmit="event.preventDefault();searchMusic()">
+<input id="query" placeholder="Например, Kizaru" autocomplete="off">
+<button class="green">⌕</button>
+</form>
+<div id="results"></div>
+</section>
+
+<section id="favorites" class="page">
+<h2>❤️ Избранное</h2>
+<div id="favoriteList"></div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 Профиль</h2>
+<div class="card">
+<div style="font-size:55px;text-align:center">👤</div>
+<h2 id="profileTitle">Мой профиль</h2>
+<p class="muted">Твоё имя</p>
+<input id="profileName" placeholder="Введи своё имя">
+<br><br>
+<button class="green" onclick="saveProfile()">Сохранить</button>
+</div>
+<p class="muted">Пока профиль хранится на этом устройстве.</p>
+</section>
+
 <div class="player">
-<b>Morfi Music</b>
-<button onclick="alert('Скоро подключим музыку!')">▶</button>
+<img id="playerCover" src="" alt="">
+<div class="player-info">
+<b id="playerTitle">Morfi Music</b>
+<small id="playerArtist">Выбери песню</small>
 </div>
+<button onclick="togglePlay()" id="playButton">▶</button>
+</div>
+
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Главная</button>
+<button data-page="search" onclick="showPage('search')"><span>⌕</span>Поиск</button>
+<button data-page="favorites" onclick="showPage('favorites')"><span>♥</span>Избранное</button>
+<button data-page="profile" onclick="showPage('profile')"><span>♙</span>Профиль</button>
+</nav>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+const audio=document.getElementById("audio");
+let currentTrack=null;
+let resultsCache=[];
+let favorites=JSON.parse(localStorage.getItem("morfiFavorites")||"[]");
+
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="favorites")renderFavorites();
+}
+
+function safe(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function searchMusic(){
+ const q=document.getElementById("query").value.trim();
+ const box=document.getElementById("results");
+ if(!q){box.innerHTML='<div class="empty">Введи название песни или исполнителя</div>';return;}
+ box.innerHTML='<div class="empty">🔎 Ищем музыку...</div>';
+ try{
+  const url="https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&entity=song&limit=35&country=us";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Ошибка поиска");
+  const data=await response.json();
+  resultsCache=data.results||[];
+  if(!resultsCache.length){
+   box.innerHTML='<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>';
+   return;
+  }
+  box.innerHTML=resultsCache.map(trackHTML).join("");
+ }catch(e){
+  box.innerHTML='<div class="empty">Не удалось подключиться к каталогу.<br>Проверь интернет и попробуй ещё раз.</div>';
+ }
+}
+
+function trackHTML(t){
+ const id=Number(t.trackId);
+ const saved=favorites.some(x=>Number(x.trackId)===id);
+ const cover=t.artworkUrl100||"";
+ return `<div class="track">
+ <img class="cover" src="${safe(cover)}" alt="">
+ <div class="info"><b>${safe(t.trackName)}</b><small>${safe(t.artistName)}</small></div>
+ <button class="heart" onclick="toggleFavorite(${id})">${saved?"♥":"♡"}</button>
+ <button class="play" onclick="playTrack(${id})">▶</button>
+ </div>`;
+}
+
+function toggleFavorite(id){
+ const track=resultsCache.find(t=>Number(t.trackId)===id)||
+ favorites.find(t=>Number(t.trackId)===id);
+ if(!track)return;
+ if(favorites.some(x=>Number(x.trackId)===id)){
+  favorites=favorites.filter(x=>Number(x.trackId)!==id);
+ }else{
+  favorites.push(track);
+ }
+ localStorage.setItem("morfiFavorites",JSON.stringify(favorites));
+ if(document.getElementById("query").value.trim())searchMusic();
+ renderFavorites();
+}
+
+function renderFavorites(){
+ const box=document.getElementById("favoriteList");
+ if(!favorites.length){
+  box.innerHTML='<div class="empty">Здесь пока пусто.<br>Добавляй песни сердечком ❤️</div>';
+  return;
+ }
+ box.innerHTML=favorites.map(trackHTML).join("");
+}
+
+function playTrack(id){
+ const t=resultsCache.find(x=>Number(x.trackId)===id)||
+ favorites.find(x=>Number(x.trackId)===id);
+ if(!t||!t.previewUrl){
+  alert("Для этой песни нет доступного фрагмента.");
+  return;
+ }
+ currentTrack=t;
+ audio.src=t.previewUrl;
+ audio.play().then(()=>{
+  document.getElementById("playerTitle").textContent=t.trackName;
+  document.getElementById("playerArtist").textContent=t.artistName;
+  document.getElementById("playerCover").src=t.artworkUrl100||"";
+  document.getElementById("playButton").textContent="Ⅱ";
+ }).catch(()=>alert("Нажми Play ещё раз, чтобы запустить музыку."));
+}
+
+function togglePlay(){
+ if(!currentTrack){showPage("search");return;}
+ if(audio.paused){
+  audio.play();
+  document.getElementById("playButton").textContent="Ⅱ";
+ }else{
+  audio.pause();
+  document.getElementById("playButton").textContent="▶";
+ }
+}
+
+audio.addEventListener("ended",()=>{
+ document.getElementById("playButton").textContent="▶";
+});
+
+function saveProfile(){
+ const name=document.getElementById("profileName").value.trim();
+ if(!name)return;
+ localStorage.setItem("morfiName",name);
+ document.getElementById("profileTitle").textContent=name;
+}
+
+const savedName=localStorage.getItem("morfiName");
+if(savedName){
+ document.getElementById("profileName").value=savedName;
+ document.getElementById("profileTitle").textContent=savedName;
+}
+</script>
 </body>
 </html>
